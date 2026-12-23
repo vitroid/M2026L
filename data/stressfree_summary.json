@@ -78,7 +78,7 @@
       "8": 0.1155
     },
     "hb_deg_mean": 3.7738,
-    "cif_path": "cifs/spce_z25_280K_6.4GPa_Z50_SG2.cif"
+    "cif_path": "cifs/spce_iceP_280K_6.4GPa_Z25_SG2.cif"
   },
   {
     "name": "spce_iceR_280K_6.4GPa",
@@ -245,7 +245,7 @@
       "8": 0.1089
     },
     "hb_deg_mean": 3.7325,
-    "cif_path": "cifs/spce_z25_320K_7.0GPa_Z50_SG2.cif"
+    "cif_path": "cifs/spce_iceP_320K_7.0GPa_Z25_SG2.cif"
   },
   {
     "name": "spce_iceR_320K_7.0GPa",
@@ -411,7 +411,7 @@
       "8": 0.1103
     },
     "hb_deg_mean": 3.7412,
-    "cif_path": "cifs/tip4p_z25_280K_4.5GPa_Z50_SG1.cif"
+    "cif_path": "cifs/tip4p_iceP_280K_4.5GPa_Z25_SG2.cif"
   },
   {
     "name": "tip4p_iceR_280K_4.5GPa",

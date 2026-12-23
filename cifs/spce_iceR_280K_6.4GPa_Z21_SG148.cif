@@ -1,36 +1,29 @@
 data_spce_iceR_280K_6.4GPa
-_symmetry_space_group_name_H-M   'R-3'
+_symmetry_space_group_name_H-M   'R -3 :R'
 _symmetry_Int_Tables_number      148
-_cell_length_a     7.1906
-_cell_length_b     7.1844
-_cell_length_c     7.1850
-_cell_angle_alpha  87.988
-_cell_angle_beta   88.231
-_cell_angle_gamma  88.102
+_cell_length_a     7.1898
+_cell_length_b     7.1898
+_cell_length_c     7.1898
+_cell_angle_alpha  88.134
+_cell_angle_beta   88.134
+_cell_angle_gamma  88.134
+_cell_formula_units_Z  21
+loop_
+_symmetry_equiv_pos_as_xyz
+'x, y, z'
+'z, x, y'
+'y, z, x'
+'-x, -y, -z'
+'-z, -x, -y'
+'-y, -z, -x'
 loop_
 _atom_site_label
 _atom_site_type_symbol
 _atom_site_fract_x
 _atom_site_fract_y
 _atom_site_fract_z
-O1    O  0.649035  0.552515  0.879818
-O2    O  0.613577  0.756428  0.213490
-O3    O  0.357224  0.450102  0.121029
-O4    O  0.880836  0.880750  0.878021
-O5    O  0.392909  0.246287  0.785832
-O6    O  0.141790  0.029655  0.647011
-O7    O  0.974682  0.353717  0.864701
-O8    O  0.031156  0.649040  0.135478
-O9    O  0.658999  0.146517  0.028642
-O10   O  0.554261  0.881340  0.645817
-O11   O  0.881703  0.647868  0.550675
-O12   O  0.343118  0.851897  0.971075
-O13   O  0.503248  0.501752  0.500266
-O14   O  0.216717  0.611782  0.754690
-O15   O  0.758371  0.215142  0.610751
-O16   O  0.451809  0.121397  0.354128
-O17   O  0.788679  0.390903  0.245457
-O18   O  0.863549  0.973741  0.351722
-O19   O  0.125350  0.122122  0.120847
-O20   O  0.123455  0.355901  0.448815
-O21   O  0.248239  0.787029  0.389492
+O1    O  0.500000  0.500000  0.500000
+O2    O  0.121711  0.121711  0.121711
+O3    O  0.245094  0.389641  0.786510
+O4    O  0.449007  0.354183  0.120182
+O5    O  0.971867  0.861428  0.352989

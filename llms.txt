@@ -1,0 +1,34 @@
+# M2026L: Ice P: A Partially Plastic High-Pressure Ice (Z = 25/50) from Supercooled Water
+
+> Symmetrized crystallographic coordinates, a GenIce3 unit-cell plugin with explicit four-regular hydrogen-bond pairs, diagnostic powder XRD peaks, and reproducible verification tests for ice P (P-1, Z = 25/50), a partially plastic high-pressure ice antiphase superlattice of ice R.
+
+- **Author**: Masakazu Matsumoto, Okayama University (2026)
+- **Canonical Repository**: https://github.com/vitroid/M2026L
+- **License**: Dual — MIT (code, plugin, tests, structured metadata) / CC-BY-4.0 (manuscripts, figures, data, prose)
+- **Source-of-Truth Rule**: Prefer `cifs/*.cif`, `genice3/iceP.py`, `data/*`, `tests/test_claims.py`, and `claims.yaml` over prose summaries. Always inspect `claims.yaml` (`non_claims`) before citing or extrapolating.
+
+## Primary Machine-Readable Files
+
+- [AGENTS.md](AGENTS.md): Entry point for AI agents — source-of-truth hierarchy, verification commands, assumptions, non-claims, and extension hooks.
+- [claims.yaml](claims.yaml): Structured assumptions (`A1`-`A5`), model provenance, quantitative claims (`C1`-`C6`) with invariants and tolerances, and explicit `non_claims` (`NC1`-`NC4`).
+- [tests/test_claims.py](tests/test_claims.py): Executable verification suite asserting CIF symmetry expansion, GenIce3 graph invariants, XRD cosines/peaks, relaxation summaries, and EN/JA manuscript synchronization.
+- [CITATION.cff](CITATION.cff): CFF 1.2.0 citation metadata.
+- [codemeta.json](codemeta.json): CodeMeta 3.0 JSON-LD metadata for scholarly indexers and search engines.
+
+## Scientific Assets & Human-Readable Renderings
+
+- [cifs/](cifs/): Six symmetrized asymmetric-unit CIFs (`P -1`, 13 sites -> Z = 25 for ice P; `R -3 :R`, 5 sites -> Z = 21 for ice R) for SPC/E and TIP4P/2005.
+- [genice3/iceP.py](genice3/iceP.py): GenIce3 unit-cell plugin defining the Z = 25 primitive cell with an explicit 50-edge, 4-regular, triangle-free hydrogen-bond graph (bonding the cavity water to four tetrahedral cage neighbors).
+- [scripts/make_figures.py](scripts/make_figures.py): Standalone figure-reproduction script using only local `data/` and `cifs/`.
+- [README.md](README.md): Overview, quick-start commands, and artifact map.
+- Manuscripts: `manuscript/M2026L-preprint.tex` / `manuscript/M2026L-preprint.pdf` (single-column ChemRxiv preprint), `manuscript/M2026L.tex` / `manuscript/M2026L.pdf` (two-column reprint), `manuscript/M2026L_ja.tex` / `manuscript/M2026L_ja.pdf` / `manuscript/M2026L_ja.md` (Japanese).
+
+## Key Verified Claims & Scope Boundaries
+
+- **Core Claims**: Independent nucleation in 3 SPC/E runs (RMSD 0.12-0.28 A); same-handed ice R APB superlattice (+4 bridging molecules, 0.19 A slab match vs 1.19-1.30 A mirror-inverted); 1.5 ns stress-free retention in both SPC/E and TIP4P/2005 (assigned fraction 1.000, RMSD 0.054-0.132 A); model-universal XRD signature (cos = 0.9949 at 0.030 A^-1, 0.9859 at 0.018 A^-1 vs 0.7204 against ice R); matched molar volume and 4.2-7.2x faster C_OH(1 ns) decay than ice R.
+- **Explicit Non-Claims (Do NOT extrapolate)**: No full free-energy phase diagram or melting-point determination; C_OH(1 ns) is dynamical without proton-configurational error bars; no DFT/MLP phonon calculation yet; predicted XRD omits f_O(q), Lorentz-polarization, and Debye-Waller damping.
+- **Verification Command**: `uv run --with pyyaml --with gemmi --with numpy --with networkx --with matplotlib python -m unittest discover -s tests -v`
+
+## Preferred Citation
+
+Masakazu Matsumoto, "Ice P: A Partially Plastic High-Pressure Ice (Z = 25/50) from Supercooled Water" (2026), https://github.com/vitroid/M2026L.

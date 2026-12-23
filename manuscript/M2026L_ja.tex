@@ -1,0 +1,182 @@
+\documentclass[a4paper,9pt,twocolumn]{ltjsarticle}
+
+% --- Fonts & Japanese typesetting ---
+\usepackage{lmodern}
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage[top=11.0mm,bottom=11.0mm,left=12mm,right=12mm,columnsep=5.5mm]{geometry}
+
+% --- Math, graphics, tables, floats ---
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{stfloats}
+\usepackage[font=footnotesize,labelfont=bf,skip=3.5pt]{caption}
+\usepackage{xcolor}
+
+% --- Float tuning for a tight 2-page Letter ---
+\setcounter{dbltopnumber}{2}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setlength{\dbltextfloatsep}{4.5pt plus 1.5pt minus 1.5pt}
+\setlength{\dblfloatsep}{3.5pt plus 1.5pt minus 1.5pt}
+\setlength{\textfloatsep}{3.5pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{3.5pt plus 1.5pt minus 1.5pt}
+
+% --- Bibliography (biblatex + biber, phys style) ---
+\usepackage[
+  backend=biber,
+  style=phys,
+  sorting=none,
+  maxbibnames=4,
+  minbibnames=1,
+  articletitle=false,
+  biblabel=brackets,
+  pageranges=true,
+  doi=false,
+  eprint=true,
+  url=false,
+  isbn=false
+]{biblatex}
+\addbibresource{references.bib}
+\renewcommand*{\bibfont}{\scriptsize}
+\setlength{\bibitemsep}{0.2pt}
+\setlength{\bibnamesep}{0pt}
+\setlength{\bibinitsep}{0pt}
+\defbibheading{letterbib}[\refname]{%
+  \vspace{1.5pt}%
+  \noindent{\small\textbf{#1}}%
+  \par\vspace{1.2pt}\hrule\vspace{1.5pt}%
+}
+
+% --- Hyperlinks ---
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black
+]{hyperref}
+
+% --- Minor paragraph styling ---
+\setlength{\parindent}{1\zw}
+\setlength{\parskip}{0.6pt plus 0.25pt}
+\renewcommand{\baselinestretch}{0.99}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\newcommand{\cell}[1]{\begin{tabular}{@{}c@{}}#1\end{tabular}}
+
+\begin{document}
+
+\twocolumn[{%
+  \begin{@twocolumnfalse}
+    \vspace*{-5pt}
+    \begin{center}
+      {\Large\bfseries 高圧過冷却水から自発生成する新しい部分プラスチック氷「氷 P」（$Z = 25/50$）}\\[3.5pt]
+      {\normalsize\itshape Ice P: A Partially Plastic High-Pressure Ice ($Z = 25/50$) from Supercooled Water}\\[5pt]
+      {\small 松本 正和}\\[1.5pt]
+      {\footnotesize 岡山大学 異分野基礎科学研究所}\\[1.5pt]
+      {\footnotesize 2026 年 12 月 23 日}
+    \end{center}
+    \vspace{-2pt}
+    \hrule height 0.6pt
+    \vspace{7pt}
+  \end{@twocolumnfalse}
+}]
+
+\begin{figure*}[!b]
+  \centering
+  \includegraphics[width=0.77\textwidth]{../figures/fig1_structure.pdf}
+  \caption{氷 P（$Z = 25/50$）の単位胞構造と氷 R との関係。(a) 対称化したプリミティブ $P\bar{1}$（$Z = 25$）結晶学的情報ファイル（CIF）から展開した $Z = 50$ 体心慣用胞（$I$-conv、SPC/E・$280\text{ K}$・$6.4\text{ GPa}$；黒実線が単位胞境界、橙破線が $z = 0.5$ の反位相境界）。全酸素原子を同一サイズで描き、2 つの等価な 12 配位回転子サイト（黄球、$z = 0.25, 0.75$）と近接 12 分子がなす二十面体ケージ（黄多面体）、および枠組み酸素（緑球）間の 4 配位水素結合近似網（青線）を示した。(b) $Z = 50$ 体心慣用胞 $c$ 軸に沿った同手氷 R スラブと反位相境界（APB、$+4$ 分子/スラブ）の一致度プロファイル。}
+  \label{fig:structure}
+\end{figure*}
+
+氷 VI と氷 VII の間の圧力域は、水素結合秩序の部分的喪失と立体充填の競合によって極めて複雑な結晶多形を生む領域である。分子動力学（MD）シミュレーションから先に発見された氷 T2（$Z = 152$）\cite{yagasaki2018}がのちに高圧実験で氷 XXI として合成された例\cite{kobayashi2025,lee2026}や、以前にシミュレーションで提案された、12 配位二十面体回転子を内包する菱面体晶の部分プラスチック仮想氷（氷 R と呼ばれる、$Z = 21$, $R\bar{3}$）\cite{mochizuki2014,hirata2017,yagasaki2018}が示すように、既存の枠に収まらない巨大・低対称な準安定氷はなお未開拓のまま残されている。本報では、SPC/E 水モデル\cite{berendsen1987}の高圧過冷却域から自発的に核生成し、SPC/E\cite{berendsen1987} と TIP4P/2005\cite{abascal2005} の両モデルにおいて無応力非等方緩和後も完全に保持される新しい高圧氷結晶相を「氷 P」（プリミティブ胞 $Z = 25$、体心慣用胞 $Z = 50$、空間群 $P\bar{1}$）と名付け報告する。
+
+氷 P は、圧縮した低密度非晶質氷（LDA）を初期配置とする SPC/E 水モデルの等温等圧（NPT）MD 軌道（GROMACS 4.6.1 倍精度、$N = 1{,}000$、時間刻み $2\text{ fs}$、$200\text{ ns}$、Nos\'e--Hoover 熱浴 $\tau_t = 0.6\text{ ps}$、等方 Berendsen 圧浴 $\tau_p = 1.0\text{ ps}$、圧縮率 $0.45\text{ GPa}^{-1}$、PME/LJ カットオフ $0.9\text{ nm}$、\texttt{DispCorr = EnerPres}）\cite{hess2008,yagasaki2018}のうち、異なる温度・圧力条件の 3 つの独立 run（$280\text{ K}$・$6.4\text{ GPa}$、$300\text{ K}$・$6.4\text{ GPa}$、$320\text{ K}$・$7.0\text{ GPa}$）で自発的に出現した。各 run において結晶軸のシミュレーション箱に対する方位は互いに全く異なり、立方体箱との整合行列 $M = B_{\mathrm{box}} A_{\mathrm{prim}}^{-1}$ も整数から大きく外れている（$\max|M - \mathrm{int}| = 0.41\text{--}0.48$）。それにもかかわらず、パターソン自己相関による並進ベクトル抽出・単位胞折り畳み・spglib 対称性解析\cite{togo2024}で得た 3 つの単位胞の酸素座標は互いに $\mathrm{RMSD} = 0.12\text{--}0.28\text{ \AA}$（$1\text{ \AA} = 0.1\text{ nm}$）で一致し、$200\text{ ns}$ の計算中安定に維持された。したがって氷 P は周期境界条件との偶発的な整合アーティファクトではなく、独立した再現性のある結晶相である。
+
+$6.4\text{ GPa}$ 付近の高密度下（$\rho \approx 1679\text{ kg/m}^3$）では、距離カットオフ $3.20\text{ \AA}$ 以内の平均 O--O 配位数は $9.85$ に達し、その $61.1\%$ は水素結合を伴わない最密充填接触である（見かけ上は三角形を多く含む格子に見える）。しかし、真の $\mathrm{O\text{--}H\cdots O}$ 水素結合（$r_{\mathrm{OO}} < 3.5\text{ \AA}$, $\angle\mathrm{HOO} < 30^\circ$）のみを抽出すると、本構造は単一連結の 4 配位ネットワーク（平均 HB 次数 $3.89$、分子あたりの三角形数 $0.020$、真の水素結合 4 隣接に対する四面体秩序パラメータ $q_{\mathrm{tet}}(\mathrm{HB4}) = 0.690$）を保ち、原始環分布（4/5/6/7/8 員環 $= 0.10 / 0.13 / 0.20 / 0.32 / 0.13\text{ /mol}$）は氷 R（$0.13 / 0.11 / 0.17 / 0.35 / 0.12\text{ /mol}$）と極めて近い。さらに、氷 R（$R\bar{3}$, No.~148）と氷 P（$P\bar{1}$, No.~2）はいずれも 12 配位二十面体回転子サイト（Wyckoff 3b / 1h、図~\ref{fig:structure}a）に反転中心を持つ一方、鏡映面も映進面も一切持たない。そこで 120 通りの回転・鏡映アライメントを網羅的に調べた結果、氷 P は氷 R の鏡映双晶ではなく（鏡映反転させた氷 R スラブとは $1.19\text{--}1.30\text{ \AA}$ 乖離）、\textbf{同一手性の氷 R スラブからなる周期的反位相境界（APB）超格子}であることが判明した（図~\ref{fig:structure}b）。体心慣用胞（$Z = 50$）の $c$ 軸に沿って $z \in [0.2, 0.4]$ と $z \in [0.6, 0.8]$ の各スラブはいずれも同手の氷 R に中央値 $0.19\text{ \AA}$ で一致し、隣接スラブ同士が面内に $(+0.5\mathbf{a}_R, +0.5\mathbf{c}_R)$ だけ平行シフトしている。その境界層（$z = 0.0, 0.5$）には氷 R スラブあたり $+4$ 分子の架橋分子が挿入され、$Z = 21 + 4 = 25$（体心慣用胞 $Z = 50$）という組成となる。
+
+\begin{table*}[!t]
+  \centering
+  \caption{完全非等方 Parrinello--Rahman 緩和（$1.5\text{ ns}$）後の氷 P（$Z = 25/50$）と氷 R の比較。$\Delta H = H(\mathrm{P}) - H(\mathrm{R})$、$\Delta v = v(\mathrm{P}) - v(\mathrm{R})$。$\pm$ は単一プロトン配置のブロック標準誤差（プロトン配置依存性は含まない）。格子定数は緩和終盤の値（時間平均構造との差は $\lesssim 0.03\text{ \AA}$）。$C_{\mathrm{OH}}$ は O--H 結合ベクトルの回転自己相関関数（$100\text{ ps} / 1\text{ ns}$）。}
+  \label{tab:relaxation}
+  \scriptsize
+  \setlength{\tabcolsep}{4.0pt}
+  \renewcommand{\arraystretch}{1.10}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
+    \toprule
+    モデル・条件 &
+    \cell{$Z_{\mathrm{fold}}$\\(割当率)} &
+    \cell{RMSD\\(\AA)} &
+    \cell{緩和後 $I$-conv 格子\\($a, b, c$ \AA; $\alpha, \beta, \gamma^\circ$)} &
+    \cell{$\rho$\\(kg/m$^3$)} &
+    \cell{$\Delta v$\\(cm$^3$/mol)} &
+    \cell{$\Delta H$\\(kJ/mol)} &
+    \cell{$C_{\mathrm{OH}}$\\($100\text{ ps} / 1\text{ ns}$)} \\
+    \midrule
+    SPC/E, 280 K, 6.4 GPa     & \cell{50/50\\(1.000)} & 0.132 & \cell{7.191, 7.206, 17.059;\\89.2, 89.7, 92.0} & \cell{1693.3\\(R: 1695.3)} & $+0.012 \pm 0.001$ & $+1.26 \pm 0.03$ & \cell{0.427 / 0.066\\(R: 0.658 / 0.323)} \\
+    SPC/E, 320 K, 7.0 GPa     & \cell{50/50\\(1.000)} & 0.054 & \cell{7.160, 7.225, 17.007;\\89.4, 89.7, 91.7} & \cell{1701.3\\(R: 1703.6)} & $+0.014 \pm 0.002$ & $+1.43 \pm 0.02$ & \cell{0.161 / 0.022\\(R: 0.465 / 0.157)} \\
+    TIP4P/2005, 280 K, 4.5 GPa & \cell{50/50\\(1.000)} & 0.057 & \cell{7.376, 7.326, 17.388;\\89.6, 89.4, 91.9} & \cell{1590.9\\(R: 1589.6)} & $-0.009 \pm 0.017$ & $+0.85 \pm 0.03$ & \cell{0.305 / 0.039\\(R: 0.469 / 0.166)} \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+立方体等方箱に残留していたせん断応力（$0.21\text{--}0.40\text{ GPa}$）の影響を完全に排除するため、氷 P 体心慣用胞（$Z = 50$）の $4 \times 4 \times 2$ スーパーセル（$N = 1{,}600$）および比較対照の氷 R プリミティブ $4 \times 4 \times 4$ スーパーセル（$N = 1{,}344$）について、4 正則水素結合網上のオイラー閉路配向と双極子消去サイクル反転によりゼロ双極子・氷則充足の初期配置を作成した。これらを GROMACS 2023.3\cite{abraham2015}（PME、カットオフ $0.9\text{ nm}$、\texttt{DispCorr = EnerPres}）を用いて、エネルギー最小化・$10\text{ ps}$ NVT・$200\text{ ps}$ 非等方 Berendsen 平衡化ののち、$1.5\text{ ns}$ の完全非等方 Parrinello--Rahman MD で緩和させた。結果を表~\ref{tab:relaxation} にまとめる。残留せん断応力が氷 P で $3.6\text{--}23.2\text{ MPa}$（対照氷 R では $9.6\text{--}43.3\text{ MPa}$）まで解放された条件下でも、氷 P 構造は SPC/E（$280\text{ K}$・$6.4\text{ GPa}$、$320\text{ K}$・$7.0\text{ GPa}$）のみならず \textbf{TIP4P/2005（$280\text{ K}$・$4.5\text{ GPa}$）においても $1.5\text{ ns}$ の時間スケールで力学的・構造的に $100\%$ 維持された}（全分子割り当て率 $1.000$、平均 $\mathrm{RMSD} = 0.054\text{--}0.132\text{ \AA}$）。等方箱では歪んでいた格子定数は $a \approx b \approx 7.20\text{ \AA}$、$c \approx 17.05\text{ \AA}$、$\alpha \approx \beta \approx 89.5^\circ$、$\gamma \approx 91.9^\circ$（SPC/E）へと収束した。有限温度揺らぎとプロトン無秩序により厳密な反転対称がわずかに破れるため、spglib は SPC/E で \texttt{symprec = 0.25 \AA}、TIP4P/2005 で \texttt{0.30 \AA} にて $P\bar{1}$（No.~2）を返す（鏡映面・映進面は \texttt{0.35 \AA} まで現れない）。公開する結晶学的情報ファイル（CIF）は氷 P をプリミティブ $P\bar{1}$ 非対称単位（$Z = 25$、独立酸素 13 サイト）、氷 R を菱面体 $R\bar{3}$ 非対称単位（$Z = 21$、独立酸素 5 サイト）へ対称化しており、さらに空洞水分子を近接 4 分子へ四面体結合させて氷則を満たす 4 正則・無三角形グラフとした GenIce3 単位胞プラグインも用意した。対称化酸素部分格子の密度を揃えた幾何構造因子（予測粉末 XRD）のコサイン類似度は、$\sigma_q = 0.030\text{ \AA}^{-1}$ で SPC/E（$280\text{ K}$ 対 $320\text{ K}$）が $0.9986$、SPC/E 対 TIP4P/2005 が \textbf{$0.9949$} であるのに対し、氷 R とは $0.909$（SPC/E）/ $0.875$（TIP4P/2005）まで減少する。より鋭い幅 $\sigma_q = 0.018\text{ \AA}^{-1}$（図~\ref{fig:xrd}）でも SPC/E 対 TIP4P/2005 は \textbf{$0.986$} を保つ一方、氷 R とは $0.798$（SPC/E）/ $0.720$（TIP4P/2005）まで減少し、モデルを超えて同一結晶相でありつつ氷 R と明瞭に識別できる。
+
+熱力学的には、氷 P のモル体積は氷 R とほぼ等しく（SPC/E で $\Delta v \approx +0.012\text{--}0.014\text{ cm}^3/\mathrm{mol}$、TIP4P/2005 では誤差圏内でゼロ）、TIP4P/2005（$4.5\text{ GPa}$）において氷 T2（約 $1550\text{ kg/m}^3$）と氷 R（約 $1590\text{ kg/m}^3$）の中間ではなく、\textbf{氷 R とほぼ同じ密度帯に重なる}。緩和計算でのエンタルピーは氷 R よりわずかに高いが（$\Delta H = +0.85\text{--}1.43\text{ kJ/mol}$；なお本研究では初期プロトン配置を最密 4 正則グラフの貪欲マッチングで与えており、自発核生成した $N = 1{,}000$ 系では $\Delta H \approx +0.15\text{--}0.36\text{ kJ/mol}$ とより近接していた）、注目すべきことに $1\text{ ns}$ 後の配向相関 $C_{\mathrm{OH}}$ は全 3 条件で氷 R の \textbf{1/4〜1/7}（実測比 $4.2\text{--}7.2$ 倍；$0.022\text{--}0.066$ 対 $0.157\text{--}0.323$）まで急速に減衰する。この速い配向緩和は、氷 R よりも大きな配向・回転エントロピーを持つ「よりプラスチックな変種」である可能性を示唆する（ただし $1.5\text{ ns}$ 軌道からの $1\text{ ns}$ 値は動的指標であり、統計誤差および自由エネルギー差は未算出である）。現時点で氷 R と同程度の熱力学的安定性を持ち、条件によっては安定性が逆転する可能性もある。もしこの回転自由度の増大が正のエントロピー差（$\Delta S > 0$）をもたらすならば、モル体積差がほぼゼロ（$\Delta v \approx 0$）であることから、クラウジウス・クラペイロン関係（$\mathrm{d}P/\mathrm{d}T = \Delta S/\Delta v$）により、氷 R との共存線が存在する場合には圧力軸にほぼ平行に走り、高温側で氷 P が相対的に有利になることが示唆される。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.77\columnwidth]{../figures/fig2_xrd.pdf}
+  \caption{対称化 CIF から算出した TIP4P/2005（$280\text{ K}$・$4.5\text{ GPa}$）の氷 P（青）と氷 R（紫、$-0.58$ シフト）の予測粉末 XRD パターン（点散乱の幾何構造因子 $|F_{\mathrm{O}}(hkl)|^2$、$\sigma_q = 0.018\text{ \AA}^{-1}$）。}
+  \label{fig:xrd}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{氷 R との識別用・主要予測粉末 XRD ピーク（対称化 CIF の酸素点散乱 $|F_{\mathrm{O}}(hkl)|^2$ のみ、$\sigma_q = 0.018\text{ \AA}^{-1}$；原子散乱因子 $f_{\mathrm{O}}(q)$・Lorentz--偏光因子・温度因子を含まないため、高 $q$ 側の実測相対強度は減衰する）。$I_{\mathrm{rel}}$ は最大ピークで規格化。}
+  \label{tab:xrd}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    モデル・条件 &
+    \shortstack{$q$\\($\text{\AA}^{-1}$)} &
+    \shortstack{$d$\\(\AA)} &
+    \shortstack{$I_{\mathrm{rel}}$\\(氷 P)} &
+    \shortstack{近傍 $I_{\mathrm{rel}}$\\(氷 R)} \\
+    \midrule
+    SPC/E, 280 K, 6.4 GPa     & 3.430 & 1.832 & 0.049 & 0.002 \\
+    SPC/E, 280 K, 6.4 GPa     & \textbf{3.795} & \textbf{1.656} & \textbf{0.325} & 0.040 \\
+    SPC/E, 280 K, 6.4 GPa     & \textbf{4.075} & \textbf{1.542} & \textbf{0.187} & 0.011 \\
+    TIP4P/2005, 280 K, 4.5 GPa & 3.350 & 1.876 & 0.060 & 0.001 \\
+    TIP4P/2005, 280 K, 4.5 GPa & \textbf{3.715} & \textbf{1.691} & \textbf{0.273} & 0.028 \\
+    TIP4P/2005, 280 K, 4.5 GPa & \textbf{3.970} & \textbf{1.583} & \textbf{0.173} & 0.010 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+高圧実験との照合を容易にするため、対称化 CIF の酸素部分格子から算出した予測粉末 X 線回折（XRD）において、氷 R と明瞭に識別可能な主要反射を図~\ref{fig:xrd} および表~\ref{tab:xrd} に示す。特に TIP4P/2005（$4.5\text{ GPa}$）の $q = 3.715\text{ \AA}^{-1}$（$d = 1.691\text{ \AA}$）および $q = 3.970\text{ \AA}^{-1}$（$d = 1.583\text{ \AA}$）は、氷 R 側の回折強度が弱いのに対し氷 P では強い特徴的ピークを示す（SPC/E $6.4\text{ GPa}$ でも同様に $q = 3.795, 4.075\text{ \AA}^{-1}$ が識別峰となる）。
+
+本研究は現時点で完全な自由エネルギー相図の再構築までは行わず、再現性・無応力安定性・モデル普遍性を示した氷 P の対称化座標、氷則充足ユニットセルプラグイン、および回折識別指標を先行報告するにとどめる。(1) プロトン配置・回転エントロピーを含めた厳密な自由エネルギー差および氷 R との融点比較、(2) 第一原理計算や機械学習ポテンシャルによる構造安定性・フォノン分散の検証、そして (3) ダイヤモンドアンビルセル実験における高速・高圧 XRD データとの照合は、本座標を起点とした後続研究に委ねたい。
+
+\vspace{3pt}
+\noindent{\small\textbf{謝辞}}
+\par\vspace{1.2pt}\hrule\vspace{2pt}
+\noindent{\footnotesize 初期の自発核生成解析に用いた高圧 SPC/E 分子動力学軌道は、矢ケ崎琢磨氏および田中秀樹氏との共同研究\cite{yagasaki2018}の一環として作成されたものであり、データ利用に感謝する。本研究は、JSPS 科研費 24K22187、JSPS 研究大学強化促進事業（J-PEAKS）JPJS00420230010、および計算科学研究センターによる計算資源の提供（課題番号 26-IMS-C031）の支援を受けた。また、本原稿の執筆・編集・推敲、ならびに解析・作図スクリプトの作成補助に生成 AI ツールを利用した。科学的内容・計算・記述のすべては著者が確認・検証し、全責任を負う。\par}
+
+\vspace{3pt}
+\noindent{\small\textbf{データ・コードおよび Agent-Native 研究アーティファクト}}
+\par\vspace{1.2pt}\hrule\vspace{2pt}
+\noindent{\footnotesize 対称化 CIF 6 点（\texttt{cifs/}）、4 正則水素結合ペア付き GenIce3 単位胞プラグイン（\texttt{genice3/iceP.py}）、数値データ表（\texttt{data/}）、および図の再現スクリプト（\texttt{scripts/make\_figures.py}）は、MIT / CC-BY-4.0 デュアルライセンスの Agent-Native 研究アーティファクトとして GitHub リポジトリ（\href{https://github.com/vitroid/M2026L}{\nolinkurl{https://github.com/vitroid/M2026L}}）で公開している。同リポジトリには原稿ソースに加え、AI エージェント入口文書（\texttt{AGENTS.md}, \texttt{llms.txt}）、機械可読な主張・前提・非主張仕様（\texttt{claims.yaml}）、主張検証とコード・原稿同期の自動テスト（\texttt{tests/test\_claims.py}）、引用メタデータ（\texttt{CITATION.cff}, \texttt{codemeta.json}）、および公開査読用 Issue テンプレート（\texttt{.github/ISSUE\_TEMPLATE/peer-review.yml}）を収録している。\par}
+
+\printbibliography[heading=letterbib,title={参考文献}]
+
+\end{document}

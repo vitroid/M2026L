@@ -1,0 +1,44 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "M2026L: Ice P: A Partially Plastic High-Pressure Ice (Z = 25/50) from Supercooled Water",
+  "description": "Symmetrized P-1 crystallographic coordinates (Z = 25 primitive / Z = 50 I-conv), matched R-3:R ice R controls (Z = 21), GenIce3 iceP.py unit-cell plugin with explicit four-regular hydrogen-bond pairs, diagnostic powder XRD data, publication figures, and verification tests for ice P.",
+  "version": "1.0.0",
+  "datePublished": "2026-12-23",
+  "codeRepository": "https://github.com/vitroid/M2026L",
+  "url": "https://github.com/vitroid/M2026L",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Masakazu",
+      "familyName": "Matsumoto",
+      "email": "vitroid@gmail.com",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+      }
+    }
+  ],
+  "programmingLanguage": [
+    "Python"
+  ],
+  "keywords": [
+    "ice P",
+    "high-pressure ice",
+    "partially plastic crystal",
+    "antiphase boundary",
+    "GenIce3",
+    "X-ray diffraction",
+    "agent-native-paper",
+    "agent-native research artifact"
+  ],
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "Ice P: A Partially Plastic High-Pressure Ice (Z = 25/50) from Supercooled Water",
+    "url": "https://github.com/vitroid/M2026L"
+  }
+}

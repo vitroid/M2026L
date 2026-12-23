@@ -1,0 +1,207 @@
+# Machine-Readable Scientific Claims & Provenance Specification
+# Read AGENTS.md for the Source-of-Truth Hierarchy.
+
+artifact:
+  id: "M2026L"
+  phase_name: "ice P"
+  title: "Ice P: A Partially Plastic High-Pressure Ice (Z = 25/50) from Supercooled Water"
+  version: "1.0.0"
+  date_released: "2026-12-23"
+  authors:
+    - "Masakazu Matsumoto"
+  repository_url: "https://github.com/vitroid/M2026L"
+  license:
+    code_and_metadata: "MIT"
+    manuscript_figures_and_data: "CC-BY-4.0"
+
+assumptions:
+  - id: A1
+    statement: "Water interactions are modeled using rigid, non-polarizable classical point-charge potentials (SPC/E and TIP4P/2005)."
+    scope: "High-pressure supercooled and crystalline regimes (4.5-7.0 GPa, 280-320 K); quantum nuclear effects and electronic polarization are omitted."
+  - id: A2
+    statement: "Electrostatics use Particle Mesh Ewald (PME) with 0.9 nm real-space and Lennard-Jones cutoffs and DispCorr = EnerPres."
+    scope: "GROMACS 4.6.1 (nucleation) and GROMACS 2023.3 (stress-free anisotropic relaxation)."
+  - id: A3
+    statement: "Mechanical and structural retention is evaluated over 1.5 ns of fully anisotropic Parrinello-Rahman NPT dynamics on single proton-disordered configurations (N = 1,600 for ice P; N = 1,344 for ice R)."
+    scope: "Uncertainties in Table 1 are single-trajectory block standard errors and do not include proton-configurational variance."
+  - id: A4
+    statement: "Predicted powder X-ray diffraction (XRD) profiles compute only the point-scatterer oxygen geometric structure factor |F_O(hkl)|^2 with Gaussian broadening."
+    scope: "Atomic form factor f_O(q), Lorentz-polarization, and Debye-Waller damping are omitted, so experimental high-q relative intensities will be lower."
+  - id: A5
+    statement: "Deposited CIF structures represent symmetrized time-averaged oxygen sublattices (P-1 for ice P at symprec = 0.25-0.30 A; R-3:R for ice R at symprec = 0.25 A) without explicit hydrogen coordinates."
+    scope: "For ice-rule-compliant MD initialization, genice3/iceP.py supplies an explicit 4-regular, triangle-free graph connecting the cavity water to four tetrahedral cage neighbors."
+
+models:
+  - id: spce
+    description: "SPC/E rigid 3-site classical water model (Berendsen, Grigera, and Straatsma, J. Phys. Chem. 91, 6269, 1987)."
+    provenance: "literature"
+    caveat: "Overestimates melting/coexistence pressures relative to experiment; used in the original high-pressure nucleation runs (280-320 K, 6.4-7.0 GPa)."
+  - id: tip4p2005
+    description: "TIP4P/2005 rigid 4-site classical water model (Abascal and Vega, J. Chem. Phys. 123, 234505, 2005)."
+    provenance: "literature"
+    caveat: "Provides an independent cross-model retention check at 280 K and 4.5 GPa."
+  - id: ice_r
+    description: "Hypothetical rhombohedral partially plastic ice R (Z = 21, R-3; Mochizuki et al. 2014; Hirata et al. 2017; Yagasaki et al. 2018)."
+    provenance: "literature"
+    caveat: "Serves as the structural, thermodynamic, dynamical, and XRD reference control."
+
+claims:
+  - id: C1
+    title: "Independent spontaneous nucleation reproducibility"
+    statement: "Ice P nucleated spontaneously in three independent isotropic NPT SPC/E runs (280 K/6.4 GPa, 300 K/6.4 GPa, 320 K/7.0 GPa) with different crystal orientations, non-integer box commensurability (max|M - int| = 0.41-0.48), and pairwise oxygen RMSD = 0.12-0.28 A."
+    verification_test: "tests/test_claims.py::TestM2026LClaims::test_C1_manuscript_sync_and_style"
+    manuscript_ref: "Main text paragraph 2"
+    expected_invariants:
+      - metric: "max_abs_M_minus_int_min"
+        value: 0.41
+        tolerance: 0.01
+        units: "dimensionless"
+      - metric: "max_abs_M_minus_int_max"
+        value: 0.48
+        tolerance: 0.01
+        units: "dimensionless"
+      - metric: "pairwise_rmsd_range_A"
+        value: 0.20
+        tolerance: 0.08
+        units: "A"
+
+  - id: C2
+    title: "Same-handed ice R antiphase-boundary superlattice"
+    statement: "At 6.4 GPa (rho ~ 1679 kg/m^3), 61.1% of O-O pairs within 3.20 A are non-hydrogen-bonded (mean CN = 9.85), while genuine hydrogen bonds form a 4-coordinated network (mean degree 3.89, 0.020 triangles/mol, q_tet(HB4) = 0.690). Same-handed ice R slabs match at 0.19 A median deviation (vs 1.19-1.30 A mirror-inverted) with +4 bridging molecules per slab (Z = 25 primitive P-1, Z = 50 I-conv, Wyckoff 1h rotor site)."
+    verification_test: "tests/test_claims.py::TestM2026LClaims::test_C2_cluster_hb_and_apb"
+    manuscript_ref: "Fig. 1 and main text paragraph 3"
+    expected_invariants:
+      - metric: "cn32_mean"
+        value: 9.852
+        tolerance: 0.005
+        units: "dimensionless"
+      - metric: "nonhb_pct"
+        value: 61.14
+        tolerance: 0.05
+        units: "percent"
+      - metric: "q_hb4"
+        value: 0.690
+        tolerance: 0.005
+        units: "dimensionless"
+      - metric: "apb_slab_match_median_A"
+        value: 0.19
+        tolerance: 0.02
+        units: "A"
+
+  - id: C3
+    title: "Stress-free retention across SPC/E and TIP4P/2005"
+    statement: "After 1.5 ns of fully anisotropic Parrinello-Rahman NPT relaxation with residual shear stress reduced to 3.6-23.2 MPa (35.6-231.8 bar), ice P persists intact in SPC/E (280 K/6.4 GPa, 320 K/7.0 GPa) and TIP4P/2005 (280 K/4.5 GPa) with full site assignment (1.000) and mean RMSD = 0.054-0.132 A."
+    verification_test: "tests/test_claims.py::TestM2026LClaims::test_C3_stressfree_retention"
+    manuscript_ref: "Table 1 and main text paragraph 4"
+    expected_invariants:
+      - metric: "assigned_frac"
+        value: 1.0
+        tolerance: 0.0
+        units: "fraction"
+      - metric: "z_folded"
+        value: 50
+        tolerance: 0
+        units: "molecules"
+      - metric: "spce_280_rmsd_A"
+        value: 0.1323
+        tolerance: 0.001
+        units: "A"
+      - metric: "spce_320_rmsd_A"
+        value: 0.0541
+        tolerance: 0.001
+        units: "A"
+      - metric: "tip4p_280_rmsd_A"
+        value: 0.0574
+        tolerance: 0.001
+        units: "A"
+
+  - id: C4
+    title: "Model-universal powder XRD signature distinguishing ice P from ice R"
+    statement: "On density-matched symmetrized oxygen sublattices, cosine similarity between SPC/E and TIP4P/2005 ice P is 0.9949 (sigma_q = 0.030 A^-1) and 0.9859 (sigma_q = 0.018 A^-1), whereas similarity to ice R decreases to 0.909/0.875 (0.030 A^-1) and 0.798/0.720 (0.018 A^-1). Prominent diagnostic reflections appear at q = 3.795 and 4.075 A^-1 (SPC/E, 6.4 GPa) and q = 3.715 and 3.970 A^-1 (TIP4P/2005, 4.5 GPa)."
+    verification_test: "tests/test_claims.py::TestM2026LClaims::test_C4_xrd_cosines_and_peaks"
+    manuscript_ref: "Fig. 2 and Table 2"
+    expected_invariants:
+      - metric: "cos_spce_tip4p_030"
+        value: 0.9949
+        tolerance: 0.001
+        units: "dimensionless"
+      - metric: "cos_spce_tip4p_018"
+        value: 0.9859
+        tolerance: 0.001
+        units: "dimensionless"
+      - metric: "cos_tip4p_icer_018"
+        value: 0.7204
+        tolerance: 0.001
+        units: "dimensionless"
+
+  - id: C5
+    title: "Matched molar volume and 4-7x faster orientational decay relative to ice R"
+    statement: "Ice P nearly matches the molar volume of ice R (Delta v = +0.012 to +0.014 cm^3/mol in SPC/E; -0.009 +/- 0.017 cm^3/mol in TIP4P/2005) while exhibiting slightly higher enthalpy (Delta H = +0.85 to +1.43 kJ/mol in single-configuration relaxed supercells) and 4.2-7.2x faster decay of C_OH at 1 ns (0.022-0.066 vs 0.157-0.323)."
+    verification_test: "tests/test_claims.py::TestM2026LClaims::test_C5_thermo_and_dynamics"
+    manuscript_ref: "Table 1 and main text paragraph 5"
+    expected_invariants:
+      - metric: "delta_H_spce_280_kJ_mol"
+        value: 1.26
+        tolerance: 0.02
+        units: "kJ/mol"
+      - metric: "delta_H_spce_320_kJ_mol"
+        value: 1.43
+        tolerance: 0.02
+        units: "kJ/mol"
+      - metric: "delta_H_tip4p_280_kJ_mol"
+        value: 0.85
+        tolerance: 0.02
+        units: "kJ/mol"
+      - metric: "coh_ratio_range_min"
+        value: 4.2
+        tolerance: 0.1
+        units: "dimensionless"
+      - metric: "coh_ratio_range_max"
+        value: 7.2
+        tolerance: 0.1
+        units: "dimensionless"
+
+  - id: C6
+    title: "Symmetrized CIFs and exact 4-regular GenIce3 unit-cell plugin"
+    statement: "All six deposited CIFs expand without atom duplication in gemmi (13 asymmetric sites -> Z = 25 for ice P in P-1; 5 asymmetric sites -> Z = 21 for ice R in R-3:R) and match scripts/make_figures.py. genice3/iceP.py provides an exact 4-regular, connected, triangle-free 50-edge graph over 25 sites including the cavity water (site 0)."
+    verification_test: "tests/test_claims.py::TestM2026LClaims::test_C6_cifs_and_genice3_plugin"
+    manuscript_ref: "Data, Code, and Agent-Native Research Artifact"
+    expected_invariants:
+      - metric: "iceP_asym_sites"
+        value: 13
+        tolerance: 0
+        units: "sites"
+      - metric: "iceP_expanded_sites"
+        value: 25
+        tolerance: 0
+        units: "sites"
+      - metric: "iceR_asym_sites"
+        value: 5
+        tolerance: 0
+        units: "sites"
+      - metric: "iceR_expanded_sites"
+        value: 21
+        tolerance: 0
+        units: "sites"
+      - metric: "iceP_plugin_edges"
+        value: 50
+        tolerance: 0
+        units: "edges"
+      - metric: "iceP_plugin_triangles"
+        value: 0
+        tolerance: 0
+        units: "triangles"
+
+non_claims:
+  - id: NC1
+    statement: "We do not construct a full free-energy phase diagram or determine melting points or thermodynamic stability relative to ice R, ice VI, ice VII, or ice XXI."
+    rationale: "Rigorous proton-configurational and rotational entropy integration has not yet been performed."
+  - id: NC2
+    statement: "We do not claim C_OH(1 ns) from 1.5 ns trajectories provides converged entropy differences or statistical error bars across proton configurations."
+    rationale: "C_OH(1 ns) is reported strictly as a qualitative dynamical indicator motivating future free-energy studies."
+  - id: NC3
+    statement: "We do not claim first-principles (DFT) or machine-learning-potential mechanical or phonon stability."
+    rationale: "All MD simulations in this Letter use classical rigid water models (SPC/E and TIP4P/2005)."
+  - id: NC4
+    statement: "Predicted XRD relative intensities should not be matched quantitatively against experimental diamond anvil cell patterns without applying form-factor, Lorentz-polarization, and Debye-Waller corrections."
+    rationale: "Table 2 and Fig. 2 report only the oxygen point-scatterer geometric structure factor |F_O(hkl)|^2."

@@ -1,0 +1,193 @@
+% ChemRxiv English manuscript for M2026L (AIP JCP REVTeX format).
+% Default is reprint (two-column); M2026L-preprint.tex sets \PaperFormat{preprint}.
+% Build reprint:  pdflatex M2026L && bibtex M2026L && pdflatex M2026L && pdflatex M2026L
+% Build preprint: pdflatex M2026L-preprint && bibtex M2026L-preprint && pdflatex M2026L-preprint && pdflatex M2026L-preprint
+\providecommand{\PaperFormat}{reprint}
+\edef\next{\noexpand\documentclass[aip,jcp,\PaperFormat,amsmath,amssymb,floatfix]{revtex4-2}}
+\next
+
+\usepackage{graphicx}
+\makeatletter
+\providecommand{\@paperfmt@preprint}{preprint}
+\ifx\PaperFormat\@paperfmt@preprint
+  \newcommand{\figonewidth}{0.95\textwidth}
+  \newcommand{\figtwowidth}{0.68\textwidth}
+\else
+  \newcommand{\figonewidth}{0.72\textwidth}
+  \newcommand{\figtwowidth}{0.78\columnwidth}
+\fi
+\makeatother
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black
+]{hyperref}
+
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\makeatletter
+\ifx\PaperFormat\@paperfmt@preprint
+\else
+  \renewcommand{\bibfont}{\scriptsize}
+\fi
+\makeatother
+
+% Guard against language= fields if present in BibTeX records
+\renewcommand{\selectlanguage}[1]{}
+
+% Helper for vertically centered multiline table cells
+\newcommand{\cell}[1]{{\renewcommand{\arraystretch}{0.92}\begin{tabular}{@{}c@{}}#1\end{tabular}}}
+
+\begin{document}
+
+\title{Ice P: A Partially Plastic High-Pressure Ice (\texorpdfstring{$Z = 25/50$}{Z = 25/50}) from Supercooled Water}
+
+\author{Masakazu Matsumoto}
+\email{vitroid@gmail.com}
+\affiliation{Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan}
+
+\date{December 23, 2026}
+
+\begin{abstract}
+We report a previously uncharacterized triclinic high-pressure ice phase, which we designate ice~P (space group $P\bar{1}$, with $Z = 25$ molecules in the primitive cell and $Z = 50$ in the body-centered conventional cell), that nucleates spontaneously from supercooled SPC/E water near 6.4--7.0~GPa.
+Fully anisotropic stress-free relaxation shows that the oxygen framework persists intact in both SPC/E and TIP4P/2005 (at 4.5~GPa).
+Rather than a twin, ice~P is a periodic superlattice of same-handed slabs of ice~R (a previously simulated rhombohedral, partially plastic ice with $Z = 21$ and space group $R\bar{3}$), separated by antiphase boundaries that insert four bridging molecules per slab and leave two equivalent 12-coordinated icosahedral rotor sites per conventional cell.
+Its molar volume matches that of ice~R, while its O--H bond orientational correlation decays 4--7 times faster over 1~ns, suggesting higher orientational entropy and implying that any coexistence line with ice~R would run nearly parallel to the pressure axis.
+Symmetrized oxygen-sublattice coordinates, a GenIce3 unit-cell plugin, and diagnostic powder X-ray diffraction peaks are provided to guide experimental and first-principles follow-up.
+\end{abstract}
+
+\keywords{high-pressure ice; ice P; partially plastic crystal; antiphase boundary; superlattice; molecular dynamics; X-ray diffraction}
+
+\maketitle
+
+Between the stability fields of ice~VI and ice~VII, hydrogen-bond ordering competes directly with steric packing, producing remarkably complex polymorphism.
+Large, low-symmetry crystals remain to be discovered in this regime.
+For example, ice~T2 ($Z = 152$) was first identified in molecular dynamics (MD) simulations~\cite{yagasaki2018} and later synthesized experimentally as ice~XXI.~\cite{kobayashi2025,lee2026}
+Similarly, simulations predicted a rhombohedral, partially plastic ice called ice~R ($Z = 21$, space group $R\bar{3}$), which encloses a 12-coordinated water molecule inside an icosahedral cage where it rotates freely.~\cite{mochizuki2014,hirata2017,yagasaki2018}
+Here we report a new high-pressure crystalline ice phase, designated ice~P (primitive cell $Z = 25$, body-centered conventional cell $Z = 50$, space group $P\bar{1}$), that nucleates spontaneously from supercooled SPC/E water~\cite{berendsen1987} and remains intact upon stress-free anisotropic relaxation in both SPC/E and TIP4P/2005.~\cite{abascal2005}
+
+Ice~P appeared spontaneously in three independent isothermal--isobaric (NPT) MD trajectories of SPC/E water initialized from compressed low-density amorphous ice (LDA).
+These simulations (GROMACS~4.6.1, double precision, $N = 1{,}000$, 2~fs time step, 200~ns, Nos\'e--Hoover thermostat with $\tau_t = 0.6$~ps, isotropic Berendsen barostat with $\tau_p = 1.0$~ps, compressibility $0.45\text{ GPa}^{-1}$, PME and Lennard-Jones cutoffs of 0.9~nm, and \texttt{DispCorr = EnerPres})~\cite{hess2008,yagasaki2018} yielded the same crystal at three distinct conditions: (280~K, 6.4~GPa), (300~K, 6.4~GPa), and (320~K, 7.0~GPa).
+In each run, the crystal adopted a completely different orientation relative to the cubic simulation box, and the commensurability matrix between the box vectors and the primitive lattice, $M = B_{\mathrm{box}} A_{\mathrm{prim}}^{-1}$, deviated strongly from integers ($\max|M - \mathrm{int}| = 0.41$--$0.48$).
+Nevertheless, when we extracted the translation vectors from the Patterson autocorrelation function, folded the trajectory onto the unit cell, and analyzed symmetry with \texttt{spglib},~\cite{togo2024} the three independent unit cells agreed in their oxygen coordinates to within $\mathrm{RMSD} = 0.12$--$0.28$~\AA\ ($1\text{ \AA} = 0.1\text{ nm}$) and persisted stably throughout the 200~ns runs.
+The crystal is therefore a reproducible phase rather than an artifact of commensurability with periodic boundary conditions.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\figonewidth]{../figures/fig1_structure.pdf}
+  \caption{Unit-cell structure of ice~P ($Z = 25/50$) and its relationship to ice~R. (a) Symmetrized body-centered conventional cell ($I$-conv, $Z = 50$; SPC/E, 280~K, 6.4~GPa) expanded from the primitive $P\bar{1}$ ($Z = 25$) crystallographic information file (CIF). Solid black lines show the triclinic unit-cell boundary, and the dashed orange rectangle marks the antiphase boundary (APB) at $z = 0.5$. All oxygen atoms are drawn at the same size: green spheres denote framework oxygens connected by an approximate four-coordinated hydrogen-bond network (blue lines; shortest intra-cell O--O pairs excluding rotor sites), and yellow spheres denote the two equivalent 12-coordinated rotor sites ($z = 0.25$ and $0.75$) enclosed in 20-face icosahedral cages formed by their 12 nearest neighbors (translucent yellow polyhedra). (b) Slab-by-slab median oxygen deviation from same-handed and mirror-inverted ice~R along the $c$ axis of the $I$-conv cell, showing two same-handed slabs separated by APBs that insert $+4$ bridging molecules per slab.}
+  \label{fig:structure}
+\end{figure*}
+
+\begin{table*}[!t]
+  \centering
+  \caption{Comparison of ice~P ($Z = 25/50$) and ice~R after 1.5~ns of fully anisotropic Parrinello--Rahman relaxation. Here $\Delta H = H(\mathrm{P}) - H(\mathrm{R})$ and $\Delta v = v(\mathrm{P}) - v(\mathrm{R})$. Uncertainties ($\pm$) denote single-trajectory block standard errors and do not include proton-configurational variance. Cell lengths and angles are end-of-run relaxed values (within $\lesssim 0.03$~\AA\ of the time-averaged structures). $C_{\mathrm{OH}}$ is the O--H bond rotational autocorrelation function evaluated at 100~ps and 1~ns.}
+  \label{tab:relaxation}
+  \scriptsize
+  \setlength{\tabcolsep}{2.0pt}
+  \renewcommand{\arraystretch}{1.14}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
+    \toprule
+    Model and condition &
+    \cell{$Z_{\mathrm{fold}}$\\(assigned)} &
+    \cell{RMSD\\(\AA)} &
+    \cell{Relaxed $I$-conv cell\\($a, b, c$~\AA; $\alpha, \beta, \gamma^\circ$)} &
+    \cell{$\rho$\\(kg/m$^3$)} &
+    \cell{$\Delta v$\\(cm$^3$/mol)} &
+    \cell{$\Delta H$\\(kJ/mol)} &
+    \cell{$C_{\mathrm{OH}}$\\(100~ps / 1~ns)} \\
+    \midrule
+    \cell{SPC/E,\\280~K, 6.4~GPa}     & \cell{50/50\\(1.000)} & 0.132 & \cell{7.191, 7.206, 17.059;\\89.2, 89.7, 92.0} & \cell{1693.3\\(R: 1695.3)} & $+0.012 \pm 0.001$ & $+1.26 \pm 0.03$ & \cell{0.427 / 0.066\\(R: 0.658 / 0.323)} \\
+    \cell{SPC/E,\\320~K, 7.0~GPa}     & \cell{50/50\\(1.000)} & 0.054 & \cell{7.160, 7.225, 17.007;\\89.4, 89.7, 91.7} & \cell{1701.3\\(R: 1703.6)} & $+0.014 \pm 0.002$ & $+1.43 \pm 0.02$ & \cell{0.161 / 0.022\\(R: 0.465 / 0.157)} \\
+    \cell{TIP4P/2005,\\280~K, 4.5~GPa} & \cell{50/50\\(1.000)} & 0.057 & \cell{7.376, 7.326, 17.388;\\89.6, 89.4, 91.9} & \cell{1590.9\\(R: 1589.6)} & $-0.009 \pm 0.017$ & $+0.85 \pm 0.03$ & \cell{0.305 / 0.039\\(R: 0.469 / 0.166)} \\
+    \bottomrule
+  \end{tabular*}
+\end{table*}
+
+At 6.4~GPa ($\rho \approx 1679\text{ kg/m}^3$), close packing yields a mean O--O coordination number of 9.85 within a 3.20~\AA\ distance cutoff, but 61.1\% of those pairs are non-hydrogen-bonded contacts that make the contact graph appear rich in triangles.
+When we isolate genuine $\mathrm{O\text{--}H\cdots O}$ hydrogen bonds ($r_{\mathrm{OO}} < 3.5$~\AA, $\angle\mathrm{HOO} < 30^\circ$), the structure forms a single, connected four-coordinated network (mean hydrogen-bond degree $3.89$, $0.020$ triangles per molecule, and tetrahedral order parameter over the four hydrogen-bonded neighbors $q_{\mathrm{tet}}(\mathrm{HB4}) = 0.690$).
+Its primitive ring distribution (4-, 5-, 6-, 7-, and 8-membered rings at $0.10$, $0.13$, $0.20$, $0.32$, and $0.13$ per molecule) closely matches that of ice~R ($0.13$, $0.11$, $0.17$, $0.35$, and $0.12$ per molecule).
+Moreover, both ice~R ($R\bar{3}$, No.~148) and ice~P ($P\bar{1}$, No.~2) place inversion centers on their 12-coordinated icosahedral rotor sites (Wyckoff 3b in ice~R; 1h in $P\bar{1}$, Fig.~\ref{fig:structure}a) while lacking all mirror and glide planes.
+An exhaustive search over 120 rotational and mirror alignments reveals that ice~P is not a mirror twin of ice~R: mirror-inverted ice~R slabs deviate by $1.19$--$1.30$~\AA.
+Instead, it is a periodic antiphase-boundary (APB) superlattice composed of same-handed ice~R slabs (Fig.~\ref{fig:structure}b).
+Along the $c$ axis of the body-centered conventional ($I$-conv, $Z = 50$) cell, the slabs spanning $z \in [0.2, 0.4]$ and $z \in [0.6, 0.8]$ each match same-handed ice~R to a median deviation of $0.19$~\AA\ and are shifted relative to one another in plane by $(+0.5\mathbf{a}_R, +0.5\mathbf{c}_R)$.
+Four bridging molecules occupy each boundary layer ($z = 0.0$ and $0.5$), giving the stoichiometry $Z = 21 + 4 = 25$ per primitive cell ($Z = 50$ per $I$-conv cell).
+
+To eliminate the residual shear stress ($0.21$--$0.40$~GPa) present in the original cubic boxes, we constructed $4 \times 4 \times 2$ supercells of the $Z = 50$ $I$-conv cell ($N = 1{,}600$) and matched $4 \times 4 \times 4$ primitive supercells of ice~R ($N = 1{,}344$).
+On each four-regular hydrogen-bond graph, we assigned proton orientations via Eulerian-circuit orientation and dipole-canceling cycle flips to satisfy the Bernal--Fowler ice rules with zero net dipole moment.
+We relaxed these configurations in GROMACS~2023.3~\cite{abraham2015} (PME, 0.9~nm cutoff, \texttt{DispCorr = EnerPres}) using energy minimization, 10~ps NVT, 200~ps anisotropic Berendsen equilibration, and 1.5~ns of fully anisotropic Parrinello--Rahman NPT dynamics.
+As summarized in Table~\ref{tab:relaxation}, once shear stress relaxes to $3.6$--$23.2$~MPa in ice~P ($9.6$--$43.3$~MPa in the ice~R controls), the ice~P lattice persists mechanically and structurally intact over the 1.5~ns timescale not only in SPC/E (280~K, 6.4~GPa and 320~K, 7.0~GPa) but also in TIP4P/2005 (280~K, 4.5~GPa), with every molecule assigned to its reference site (assignment fraction $1.000$) and mean $\mathrm{RMSD} = 0.054$--$0.132$~\AA.
+The cell lengths that were distorted in the cubic box converge cleanly to $a \approx b \approx 7.20$~\AA, $c \approx 17.05$~\AA, $\alpha \approx \beta \approx 89.5^\circ$, and $\gamma \approx 91.9^\circ$ in SPC/E.
+Because finite-temperature fluctuations and proton disorder slightly break exact inversion symmetry, \texttt{spglib} assigns $P\bar{1}$ (No.~2) at \texttt{symprec = 0.25}~\AA\ for SPC/E and \texttt{0.30}~\AA\ for TIP4P/2005; no mirror or glide plane appears up to \texttt{0.35}~\AA.
+The deposited crystallographic information files (CIFs) are symmetrized to the primitive $P\bar{1}$ asymmetric unit ($Z = 25$, 13 independent oxygen sites) for ice~P and the matched rhombohedral $R\bar{3}$ asymmetric unit ($Z = 21$, 5 independent oxygen sites) for ice~R.
+For ice-rule-compliant supercell generation, we also provide a GenIce3 unit-cell plugin that pairs the cavity water with four tetrahedral cage neighbors to form an exact, triangle-free, four-regular hydrogen-bond graph.
+After scaling the symmetrized oxygen sublattices to a common density, the cosine similarity between the predicted geometric structure factors (powder X-ray diffraction, XRD, profiles) at Gaussian width $\sigma_q = 0.030\text{ \AA}^{-1}$ is $0.9986$ between SPC/E at 280~K and 320~K and $0.9949$ between SPC/E and TIP4P/2005, whereas similarity to ice~R decreases to $0.909$ (SPC/E) and $0.875$ (TIP4P/2005).
+At the narrower width $\sigma_q = 0.018\text{ \AA}^{-1}$ (Fig.~\ref{fig:xrd}), SPC/E and TIP4P/2005 remain closely matched ($0.986$), while similarity to ice~R decreases further to $0.798$ (SPC/E) and $0.720$ (TIP4P/2005), indicating that the SPC/E and TIP4P/2005 structures represent the same crystal phase, clearly distinct from ice~R.
+
+Thermodynamically, the molar volume of ice~P nearly equals that of ice~R ($\Delta v \approx +0.012$--$0.014\text{ cm}^3/\mathrm{mol}$ in SPC/E and zero within uncertainty in TIP4P/2005).
+Thus, in TIP4P/2005 at 4.5~GPa, ice~P does not lie between ice~T2 ($\approx 1550\text{ kg/m}^3$) and ice~R ($\approx 1590\text{ kg/m}^3$); instead, it overlaps the density range of ice~R.
+In the relaxed supercells, the enthalpy exceeds that of ice~R slightly ($\Delta H = +0.85$--$1.43\text{ kJ/mol}$; note that the initial proton placements used greedy matching on the nearest four-regular graph, whereas the spontaneously nucleated $N = 1{,}000$ runs gave a much smaller difference of $\Delta H \approx +0.15$--$0.36\text{ kJ/mol}$).
+Notably, however, after 1~ns the O--H orientational autocorrelation $C_{\mathrm{OH}}$ decays to one-fourth to one-seventh of its value in ice~R across all three conditions (ratios of $4.2$--$7.2\times$; $0.022$--$0.066$ versus $0.157$--$0.323$).
+This rapid orientational decay suggests that ice~P may be a more plastic variant with higher orientational and rotational entropy than ice~R, although $C_{\mathrm{OH}}(1\text{ ns})$ from a 1.5~ns trajectory is strictly a dynamical observable (whose statistical error and corresponding free-energy difference remain unquantified).
+The two crystals appear to have comparable thermodynamic stability, and their relative stability could invert under suitable conditions.
+If this enhanced rotational mobility translates into a positive entropy difference ($\Delta S > 0$), then because $\Delta v \approx 0$, the Clausius--Clapeyron relation ($\mathrm{d}P/\mathrm{d}T = \Delta S / \Delta v$) implies that any coexistence boundary with ice~R would run nearly parallel to the pressure axis and favor ice~P at higher temperatures.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\figtwowidth]{../figures/fig2_xrd.pdf}
+  \caption{Predicted oxygen-sublattice powder XRD patterns (point-scatterer geometric structure factor $|F_{\mathrm{O}}(hkl)|^2$, $\sigma_q = 0.018\text{ \AA}^{-1}$) of symmetrized ice~P (blue) and ice~R (purple, shifted vertically by $-0.58$) in TIP4P/2005 at 280~K and 4.5~GPa. Diagnostic peaks unique to ice~P are labeled.}
+  \label{fig:xrd}
+\end{figure}
+
+To facilitate comparison with high-pressure experiments, Fig.~\ref{fig:xrd} and Table~\ref{tab:xrd} highlight the strongest predicted oxygen-sublattice powder XRD reflections computed from the symmetrized CIFs that distinguish ice~P from ice~R.
+In TIP4P/2005 at 4.5~GPa, the reflections at $q = 3.715\text{ \AA}^{-1}$ ($d = 1.691$~\AA) and $q = 3.970\text{ \AA}^{-1}$ ($d = 1.583$~\AA) are prominent in ice~P but weak in ice~R; the analogous diagnostic peaks in SPC/E at 6.4~GPa lie at $q = 3.795$ and $4.075\text{ \AA}^{-1}$.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Diagnostic predicted powder XRD peaks distinguishing symmetrized ice~P from ice~R (oxygen point-scatterer $|F_{\mathrm{O}}(hkl)|^2$ only, $\sigma_q = 0.018\text{ \AA}^{-1}$; atomic form factor $f_{\mathrm{O}}(q)$, Lorentz--polarization, and Debye--Waller damping are omitted, so experimental high-$q$ relative intensities will be lower). $I_{\mathrm{rel}}$ is normalized to the strongest reflection.}
+  \label{tab:xrd}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Model and condition &
+    \cell{$q$\\($\text{\AA}^{-1}$)} &
+    \cell{$d$\\(\AA)} &
+    \cell{$I_{\mathrm{rel}}$\\(ice~P)} &
+    \cell{Nearby $I_{\mathrm{rel}}$\\(ice~R)} \\
+    \midrule
+    SPC/E, 280~K, 6.4~GPa      & 3.430          & 1.832          & 0.049          & 0.002 \\
+    SPC/E, 280~K, 6.4~GPa      & \textbf{3.795} & \textbf{1.656} & \textbf{0.325} & 0.040 \\
+    SPC/E, 280~K, 6.4~GPa      & \textbf{4.075} & \textbf{1.542} & \textbf{0.187} & 0.011 \\
+    TIP4P/2005, 280~K, 4.5~GPa & 3.350          & 1.876          & 0.060          & 0.001 \\
+    TIP4P/2005, 280~K, 4.5~GPa & \textbf{3.715} & \textbf{1.691} & \textbf{0.273} & 0.028 \\
+    TIP4P/2005, 280~K, 4.5~GPa & \textbf{3.970} & \textbf{1.583} & \textbf{0.173} & 0.010 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+We do not attempt a full free-energy phase-diagram reconstruction here; instead, we report the symmetrized coordinates (six stress-free CIFs covering ice~P and matched ice~R controls), an ice-rule-compliant unit-cell plugin, and diffraction signatures as a starting point for future work.
+Three next steps follow directly from these coordinates: (1) rigorous free-energy and melting-point calculations that include proton-configurational and rotational entropy, (2) first-principles or machine-learning-potential validation of mechanical stability and phonon dispersion, and (3) direct comparison against rapid, high-pressure XRD measurements in diamond anvil cells.
+
+\begin{acknowledgments}
+\emergencystretch=1.5em
+The author thanks Takuma Yagasaki and Hideki Tanaka for providing the high-pressure SPC/E molecular dynamics trajectories generated in previous collaborative work~\cite{yagasaki2018} that initiated this finding.
+The present work was supported by JSPS KAKENHI Grant No.~24K22187, JSPS Program for Forming Japan's Peak Research Universities (J-PEAKS, Grant No.~JPJS00420230010), and the Research Center for Computational Science in providing computational resources (Project No.~26-IMS-C031).
+Generative artificial intelligence tools were used to assist in drafting, editing, and language polishing of the manuscript, as well as in preparing analysis and plotting scripts; the author reviewed, verified, and takes full responsibility for all scientific content, calculations, and text.
+\end{acknowledgments}
+
+\section*{Data, Code, and Agent-Native Research Artifact}
+{\emergencystretch=2em
+All six symmetrized CIF files (\texttt{cifs/}), the GenIce3 unit-cell plugin with explicit four-regular hydrogen-bond pairs (\texttt{genice3/iceP.py}), numerical data tables (\texttt{data/}, including \path{stressfree_summary.json}, \path{cell_timeseries.csv}, \path{z25_cluster_hb.json}, and \path{xrd_diagnostic_peaks.csv}), and standalone figure-reproduction script (\path{scripts/make_figures.py}) are packaged as a dual-licensed (MIT / CC-BY-4.0) Agent-Native Research Artifact in the companion repository \href{https://github.com/vitroid/M2026L}{\nolinkurl{https://github.com/vitroid/M2026L}}.
+In addition to the LaTeX sources and PDFs, the repository provides AI-agent entry points (\texttt{AGENTS.md} and \texttt{llms.txt}), machine-readable scientific claims, assumptions, and explicit non-claims (\texttt{claims.yaml}), an automated claim-verification and manuscript-synchronization test suite (\path{tests/test_claims.py}), citation metadata (\texttt{CITATION.cff} and \texttt{codemeta.json}), and a structured GitHub Issue template (\path{.github/ISSUE_TEMPLATE/peer-review.yml}) for open human and AI-assisted peer review.
+\par}
+
+\bibliography{references}
+
+\end{document}
