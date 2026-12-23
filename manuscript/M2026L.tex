@@ -11,7 +11,7 @@
 \providecommand{\@paperfmt@preprint}{preprint}
 \ifx\PaperFormat\@paperfmt@preprint
   \newcommand{\figonewidth}{0.95\textwidth}
-  \newcommand{\figtwowidth}{0.68\textwidth}
+  \newcommand{\figtwowidth}{0.58\textwidth}
 \else
   \newcommand{\figonewidth}{0.72\textwidth}
   \newcommand{\figtwowidth}{0.78\columnwidth}
@@ -33,6 +33,7 @@
 \setlength{\intextsep}{6pt plus 2pt minus 2pt}
 \makeatletter
 \ifx\PaperFormat\@paperfmt@preprint
+  \renewcommand{\bibfont}{\small}
 \else
   \renewcommand{\bibfont}{\scriptsize}
 \fi
@@ -184,8 +185,8 @@ Generative artificial intelligence tools were used to assist in drafting, editin
 
 \section*{Data, Code, and Agent-Native Research Artifact}
 {\emergencystretch=2em
-All six symmetrized CIF files (\texttt{cifs/}), the GenIce3 unit-cell plugin with explicit four-regular hydrogen-bond pairs (\texttt{genice3/iceP.py}), numerical data tables (\texttt{data/}, including \path{stressfree_summary.json}, \path{cell_timeseries.csv}, \path{z25_cluster_hb.json}, and \path{xrd_diagnostic_peaks.csv}), and standalone figure-reproduction script (\path{scripts/make_figures.py}) are packaged as a dual-licensed (MIT / CC-BY-4.0) Agent-Native Research Artifact in the companion repository \href{https://github.com/vitroid/M2026L}{\nolinkurl{https://github.com/vitroid/M2026L}}.
-In addition to the LaTeX sources and PDFs, the repository provides AI-agent entry points (\texttt{AGENTS.md} and \texttt{llms.txt}), machine-readable scientific claims, assumptions, and explicit non-claims (\texttt{claims.yaml}), an automated claim-verification and manuscript-synchronization test suite (\path{tests/test_claims.py}), citation metadata (\texttt{CITATION.cff} and \texttt{codemeta.json}), and a structured GitHub Issue template (\path{.github/ISSUE_TEMPLATE/peer-review.yml}) for open human and AI-assisted peer review.
+All six symmetrized CIF files (\texttt{cifs/}), the GenIce3 unit-cell plugin with explicit four-regular hydrogen-bond pairs (\texttt{genice3/iceP.py}), numerical data tables (\texttt{data/}, including \texttt{stressfree\_\allowbreak summary.json}, \texttt{cell\_\allowbreak timeseries.csv}, \texttt{z25\_\allowbreak cluster\_\allowbreak hb.json}, and \texttt{xrd\_\allowbreak diagnostic\_\allowbreak peaks.csv}), and standalone figure-reproduction script (\texttt{scripts/\allowbreak make\_\allowbreak figures.py}) are packaged as a dual-licensed (MIT / CC-BY-4.0) Agent-Native Research Artifact in the companion repository \href{https://github.com/vitroid/M2026L}{\nolinkurl{https://github.com/vitroid/M2026L}} (annotated release tag \texttt{v1.0}, permanently archived on Software Heritage under ISO/IEC~18670 as \href{https://archive.softwareheritage.org/swh:1:rel:368655c7d52264fef8854349c4f1f3f72d52030a;origin=https://github.com/vitroid/M2026L;visit=swh:1:snp:0055f60fd97f35928845baad9f30d8dd58515d88}{\nolinkurl{swh:1:rel:368655c7d52264fef8854349c4f1f3f72d52030a}}).
+In addition to the LaTeX sources and PDFs, the repository provides AI-agent entry points (\texttt{AGENTS.md} and \texttt{llms.txt}), machine-readable scientific claims, assumptions, and explicit non-claims (\texttt{claims.yaml}), an automated claim-verification and manuscript-synchronization test suite (\texttt{tests/\allowbreak test\_\allowbreak claims.py}), citation metadata (\texttt{CITATION.cff} and \texttt{codemeta.json}), and a structured GitHub Issue template (\texttt{.github/\allowbreak ISSUE\_\allowbreak TEMPLATE/\allowbreak peer-review.yml}) for open human and AI-assisted peer review.
 \par}
 
 \bibliography{references}

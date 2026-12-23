@@ -310,11 +310,25 @@ class TestM2026LClaims(unittest.TestCase):
         self.assertIn("氷 P", ja)
         self.assertIn("氷 P", jamd)
 
+        self.assertTrue((REPO / "manuscript" / "M2026L-preprint.tex").exists())
+
+        swh_rel = "swh:1:rel:368655c7d52264fef8854349c4f1f3f72d52030a"
+        for rel in [
+            "CITATION.cff",
+            "codemeta.json",
+            "AGENTS.md",
+            "llms.txt",
+            "README.md",
+            "manuscript/M2026L.tex",
+            "manuscript/M2026L_ja.tex",
+            "manuscript/M2026L_ja.md",
+        ]:
+            self.assertIn(swh_rel, (REPO / rel).read_text(encoding="utf-8"), f"Missing SWHID in {rel}")
+
         for label, text in [("M2026L.tex", en), ("M2026L_ja.tex", ja), ("M2026L_ja.md", jamd)]:
             self.assertNotIn("EXPLORATION.md", text, f"Unexpected EXPLORATION.md in {label}")
             self.assertNotIn("TODO", text, f"Leftover TODO in {label}")
             self.assertNotIn("??", text, f"Unresolved ?? in {label}")
-            self.assertNotIn("swh:1:", text, f"Premature SWHID in {label}")
 
         # Prose em-dash hygiene in English TeX
         self.assertNotIn("—", en)

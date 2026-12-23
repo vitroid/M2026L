@@ -1,5 +1,7 @@
 # M2026L — Ice P
 
+[![SWH](https://archive.softwareheritage.org/badge/swh:1:rel:368655c7d52264fef8854349c4f1f3f72d52030a/)](https://archive.softwareheritage.org/swh:1:rel:368655c7d52264fef8854349c4f1f3f72d52030a;origin=https://github.com/vitroid/M2026L;visit=swh:1:snp:0055f60fd97f35928845baad9f30d8dd58515d88)
+
 Symmetrized crystallographic coordinates, a GenIce3 unit-cell plugin with explicit four-regular hydrogen-bond pairs, diagnostic powder XRD peaks, publication figures, and automated verification tests for **ice P** ($Z = 25$ primitive / $Z = 50$ body-centered conventional cell, space group $P\bar{1}$), a partially plastic high-pressure ice antiphase superlattice of same-handed ice R slabs.
 
 Start at [`AGENTS.md`](AGENTS.md) or [`llms.txt`](llms.txt) for the machine-readable entry point, source-of-truth hierarchy, explicit non-claims, and verification commands.
@@ -44,6 +46,7 @@ Submit verification reports, counterexamples, or discrepancies via [GitHub Issue
 ## Citation
 
 > Masakazu Matsumoto, *Ice P: A Partially Plastic High-Pressure Ice (Z = 25/50) from Supercooled Water* (2026).  
-> Repository: <https://github.com/vitroid/M2026L>
+> Repository: <https://github.com/vitroid/M2026L>  
+> Permanent archive (ISO/IEC 18670 SWHID, tag `v1.0`): [`swh:1:rel:368655c7d52264fef8854349c4f1f3f72d52030a`](https://archive.softwareheritage.org/swh:1:rel:368655c7d52264fef8854349c4f1f3f72d52030a;origin=https://github.com/vitroid/M2026L;visit=swh:1:snp:0055f60fd97f35928845baad9f30d8dd58515d88)
 
 See [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json) for machine-readable metadata.

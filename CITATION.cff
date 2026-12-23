@@ -14,6 +14,13 @@ authors:
     affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
 repository-code: "https://github.com/vitroid/M2026L"
 url: "https://github.com/vitroid/M2026L"
+identifiers:
+  - type: swh
+    value: "swh:1:rel:368655c7d52264fef8854349c4f1f3f72d52030a"
+    description: "Software Heritage permanent archive of M2026L v1.0 release (ISO/IEC 18670 SWHID)"
+  - type: swh
+    value: "swh:1:rev:8791da84e86cdac33866837578f9398f72325973"
+    description: "Software Heritage permanent archive of M2026L v1.0 commit"
 abstract: >-
   Symmetrized P-1 crystallographic coordinates (Z = 25 primitive, 13 asymmetric oxygen sites;
   Z = 50 body-centered conventional cell), matched rhombohedral R-3:R ice R controls (Z = 21,

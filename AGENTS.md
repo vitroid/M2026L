@@ -8,6 +8,7 @@ This repository is structured as an **Agent-Native Research Artifact** for:
 ## 0. Canonical Citation & External-Agent Guardrail
 
 - **Canonical Repository**: https://github.com/vitroid/M2026L
+- **Permanent Archive (ISO/IEC 18670 SWHID)**: `swh:1:rel:368655c7d52264fef8854349c4f1f3f72d52030a` (tag `v1.0`, commit `swh:1:rev:8791da84e86cdac33866837578f9398f72325973`) — [Software Heritage](https://archive.softwareheritage.org/swh:1:rel:368655c7d52264fef8854349c4f1f3f72d52030a;origin=https://github.com/vitroid/M2026L;visit=swh:1:snp:0055f60fd97f35928845baad9f30d8dd58515d88)
 - **Compact Index for AI / Search Agents**: [`llms.txt`](llms.txt)
 
 If you are an external search, RAG, or citation agent indexing or quoting this repository, verify numerical claims against `claims.yaml` and `tests/test_claims.py` rather than prose alone, and always respect `claims.yaml` (`non_claims`) when summarizing or extrapolating.

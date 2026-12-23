@@ -4,6 +4,7 @@
 
 - **Author**: Masakazu Matsumoto, Okayama University (2026)
 - **Canonical Repository**: https://github.com/vitroid/M2026L
+- **Permanent Archive (ISO/IEC 18670 SWHID)**: `swh:1:rel:368655c7d52264fef8854349c4f1f3f72d52030a` (tag `v1.0`) — https://archive.softwareheritage.org/swh:1:rel:368655c7d52264fef8854349c4f1f3f72d52030a;origin=https://github.com/vitroid/M2026L;visit=swh:1:snp:0055f60fd97f35928845baad9f30d8dd58515d88
 - **License**: Dual — MIT (code, plugin, tests, structured metadata) / CC-BY-4.0 (manuscripts, figures, data, prose)
 - **Source-of-Truth Rule**: Prefer `cifs/*.cif`, `genice3/iceP.py`, `data/*`, `tests/test_claims.py`, and `claims.yaml` over prose summaries. Always inspect `claims.yaml` (`non_claims`) before citing or extrapolating.
 
@@ -32,3 +33,4 @@
 ## Preferred Citation
 
 Masakazu Matsumoto, "Ice P: A Partially Plastic High-Pressure Ice (Z = 25/50) from Supercooled Water" (2026), https://github.com/vitroid/M2026L.
+Permanent archive (ISO/IEC 18670 SWHID, tag `v1.0`): `swh:1:rel:368655c7d52264fef8854349c4f1f3f72d52030a`.
